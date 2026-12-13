@@ -61,4 +61,36 @@ describe('Fieldnotes discovery', () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalled());
     expect(fetchMock.mock.calls[0][0]).toContain('/blogs/get/Urban%20design/2026-11-01/2026-11-30');
   });
+
+  it('offers a publish form and blocks articles shorter than 100 words', () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /publish a story/i }));
+    fireEvent.change(screen.getByLabelText('Story title'), { target: { value: 'A thoughtful title that is at least twenty characters' } });
+    fireEvent.change(screen.getByLabelText('Topic'), { target: { value: 'Design and everyday life' } });
+    fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Mira Chen' } });
+    fireEvent.change(screen.getByLabelText('Your email'), { target: { value: 'mira@example.com' } });
+    fireEvent.change(screen.getByPlaceholderText('Write your story here…'), { target: { value: Array.from({ length: 99 }, (_, index) => `word${index}`).join(' ') } });
+    fireEvent.click(screen.getByRole('button', { name: /publish story/i }));
+    expect(screen.getByRole('alert')).toHaveTextContent('at least 100 words');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('publishes a 100-word article with the owner email header', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => [] });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /publish a story/i }));
+    fireEvent.change(screen.getByLabelText('Story title'), { target: { value: 'A thoughtful title that is at least twenty characters' } });
+    fireEvent.change(screen.getByLabelText('Topic'), { target: { value: 'Design and everyday life' } });
+    fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Mira Chen' } });
+    fireEvent.change(screen.getByLabelText('Your email'), { target: { value: 'mira@example.com' } });
+    fireEvent.change(screen.getByPlaceholderText('Write your story here…'), { target: { value: Array.from({ length: 100 }, (_, index) => `word${index}`).join(' ') } });
+    fireEvent.click(screen.getByRole('button', { name: /publish story/i }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Your story is published');
+    expect(fetchMock.mock.calls[0][0]).toContain('/user/blogs/add/A%20thoughtful%20title%20that%20is%20at%20least%20twenty%20characters');
+    expect(fetchMock.mock.calls[0][1].headers['User-Email']).toBe('mira@example.com');
+  });
 });
+

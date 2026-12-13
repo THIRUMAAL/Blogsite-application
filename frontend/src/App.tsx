@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowRight, BookOpen, CalendarDays, ChevronDown, Clock3, Feather, Search, Sparkles, X } from 'lucide-react';
-import { searchBlogs, type Blog } from './api';
+import { ArrowDown, ArrowRight, BookOpen, CalendarDays, ChevronDown, Clock3, Feather, PenLine, Search, Sparkles, X } from 'lucide-react';
+import { publishBlog, searchBlogs, type Blog, type NewBlog } from './api';
 
 const dateLabel = (value: string) => {
   const date = new Date(value);
@@ -22,6 +22,51 @@ function App() {
   const [validation, setValidation] = useState('');
   const [loading, setLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
+  const [composeOpen, setComposeOpen] = useState(false);
+  const [publishLoading, setPublishLoading] = useState(false);
+  const [publishError, setPublishError] = useState('');
+  const [publishNotice, setPublishNotice] = useState('');
+  const [newBlog, setNewBlog] = useState<NewBlog>({ blogName: '', category: '', article: '', authorName: '' });
+  const [ownerEmail, setOwnerEmail] = useState('');
+  const articleWordCount = newBlog.article.trim() ? newBlog.article.trim().split(/\s+/).length : 0;
+
+  async function handlePublish(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPublishError('');
+    if (newBlog.blogName.trim().length < 20) {
+      setPublishError('Give your story a title with at least 20 characters.');
+      return;
+    }
+    if (newBlog.category.trim().length < 20) {
+      setPublishError('Enter a topic with at least 20 characters.');
+      return;
+    }
+    if (articleWordCount < 100) {
+      setPublishError(`Your story needs at least 100 words. You have ${articleWordCount.toLocaleString()}.`);
+      return;
+    }
+
+    setPublishLoading(true);
+    try {
+      await publishBlog(newBlog, ownerEmail);
+      const published: Blog = { ...newBlog, id: Date.now(), timestamp: new Date().toISOString() };
+      setComposeOpen(false);
+      setPublishNotice('Your story is published and ready to read.');
+      setCategory(newBlog.category);
+      setFrom('');
+      setTo('');
+      setSearchedCategory(newBlog.category);
+      setHasSearched(true);
+      setBlogs([published]);
+      setNewBlog({ blogName: '', category: '', article: '', authorName: '' });
+      setOwnerEmail('');
+      void searchBlogs(published.category).then(setBlogs).catch(() => undefined);
+    } catch (cause) {
+      setPublishError(cause instanceof Error ? cause.message : 'Your story could not be published. Please try again.');
+    } finally {
+      setPublishLoading(false);
+    }
+  }
 
   async function handleSearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -76,7 +121,7 @@ function App() {
           <a className="nav-active" href="#discover">Discover</a>
           <a href="#about">About</a>
         </nav>
-        <a className="write-link" href="#discover">Find your next read <ArrowRight size={15} /></a>
+        <button className="write-link" type="button" onClick={() => { setPublishError(''); setPublishNotice(''); setComposeOpen(true); }}><PenLine size={15} /> Publish a story</button>
       </header>
 
       <main id="top">
@@ -129,6 +174,7 @@ function App() {
         </section>
 
         <section className="results-section" aria-live="polite" aria-busy={loading}>
+          {publishNotice && <p className="publish-notice" role="status"><span className="status-dot" /> {publishNotice}</p>}
           <div className="results-heading">
             <div><div className="eyebrow"><span className="eyebrow-line" /> {hasSearched ? 'YOUR DISCOVERIES' : 'A PLACE TO BEGIN'}</div><h2>{hasSearched ? <>Stories on <em>{searchedCategory}</em></> : <>A good place to <em>begin.</em></>}</h2></div>
             {hasSearched && !loading && !error && blogs.length > 0 && <span className="result-count">{blogs.length} {blogs.length === 1 ? 'story' : 'stories'} found</span>}
@@ -163,8 +209,19 @@ function App() {
       <footer className="footer"><a className="brand footer-brand" href="#top"><span className="brand-mark"><Feather size={16} /></span><span>fieldnotes<span className="brand-period">.</span></span></a><span className="footer-credit">A home for the curious. <span>© 2026 Fieldnotes</span></span><a href="#top" className="back-top">Back to the beginning ↑</a></footer>
 
       {selected && <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelected(null); }}><section className="story-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button className="modal-close" onClick={() => setSelected(null)} aria-label="Close article"><X size={20} /></button><div className="eyebrow"><span className="eyebrow-line" /> {selected.category}</div><h2 id="modal-title">{selected.blogName}</h2><div className="modal-byline"><span className="author-avatar">{selected.authorName?.trim().charAt(0).toUpperCase() || 'A'}</span><span>By <strong>{selected.authorName}</strong></span><span>·</span><span>{dateLabel(selected.timestamp)}</span></div><div className="modal-article">{selected.article.split(/\n{2,}/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div></section></div>}
+
+      {composeOpen && <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !publishLoading) setComposeOpen(false); }}><section className="story-modal compose-modal" role="dialog" aria-modal="true" aria-labelledby="compose-title"><button className="modal-close" onClick={() => setComposeOpen(false)} aria-label="Close publish form" disabled={publishLoading}><X size={20} /></button><div className="eyebrow"><span className="eyebrow-line" /> YOUR WORDS, OUT IN THE WORLD</div><h2 id="compose-title">Share a <em>story.</em></h2><p className="compose-intro">A good story takes its time. Give yours a title, choose its corner, and bring the whole thought.</p><form className="compose-form" onSubmit={handlePublish}>
+        <label>Story title<input required minLength={20} maxLength={180} value={newBlog.blogName} onChange={event => setNewBlog({ ...newBlog, blogName: event.target.value })} placeholder="At least 20 characters" /></label>
+        <label>Topic<input required minLength={20} maxLength={120} value={newBlog.category} onChange={event => setNewBlog({ ...newBlog, category: event.target.value })} placeholder="At least 20 characters" /></label>
+        <div className="compose-row"><label>Your name<input required maxLength={100} value={newBlog.authorName} onChange={event => setNewBlog({ ...newBlog, authorName: event.target.value })} placeholder="How readers will know you" /></label><label>Your email<input required type="email" value={ownerEmail} onChange={event => setOwnerEmail(event.target.value)} placeholder="you@example.com" /></label></div>
+          <label>Article<textarea required rows={9} value={newBlog.article} onChange={event => setNewBlog({ ...newBlog, article: event.target.value })} placeholder="Write your story here…" /><span className={`word-count ${articleWordCount >= 100 ? 'word-count-ready' : ''}`}>{articleWordCount.toLocaleString()} / 100 words minimum</span></label>
+        <p className="compose-note">All fields are required. Your email is used by the current backend to associate this story with its creator.</p>
+        {publishError && <p className="form-message compose-error" role="alert">{publishError}</p>}
+        <button className="search-button publish-button" type="submit" disabled={publishLoading}>{publishLoading ? <span className="spinner" aria-label="Publishing" /> : <PenLine size={16} />}<span>{publishLoading ? 'Publishing…' : 'Publish story'}</span><ArrowRight className="button-arrow" size={16} /></button>
+      </form></section></div>}
     </div>
   );
 }
 
 export default App;
+

@@ -7,6 +7,8 @@ export type Blog = {
   timestamp: string;
 };
 
+export type NewBlog = Omit<Blog, 'id' | 'timestamp'>;
+
 const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080/api/v1.0/blogsite').replace(/\/$/, '');
 
 function readableError(payload: unknown, fallback: string): string {
@@ -37,3 +39,25 @@ export async function searchBlogs(category: string, from?: string, to?: string):
   if (!Array.isArray(payload)) throw new Error('The blog service returned an unexpected response.');
   return payload as Blog[];
 }
+
+export async function publishBlog(blog: NewBlog, ownerEmail: string): Promise<void> {
+  const blogName = encodeURIComponent(blog.blogName.trim());
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}/user/blogs/add/${blogName}`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'User-Email': ownerEmail.trim(),
+      },
+      body: JSON.stringify(blog),
+    });
+  } catch {
+    throw new Error('We couldn’t reach the blog service. Check your connection and try again.');
+  }
+
+  const payload: unknown = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(readableError(payload, 'Your story could not be published. Please try again.'));
+}
+
