@@ -92,4 +92,26 @@ describe('Fieldnotes discovery', () => {
     expect(fetchMock.mock.calls[0][0]).toContain('/user/blogs/add/A%20thoughtful%20title%20that%20is%20at%20least%20twenty%20characters');
     expect(fetchMock.mock.calls[0][1].headers['User-Email']).toBe('mira@example.com');
   });
+
+  it('clears a previous search error after publishing', async () => {
+    const fetchMock = vi.fn()
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValue({ ok: true, json: async () => [] });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<App />);
+    fireEvent.change(screen.getByPlaceholderText('Try design, travel, culture…'), { target: { value: 'Urban design' } });
+    fireEvent.click(screen.getByRole('button', { name: /explore stories/i }));
+    expect(await screen.findByText('That search didn’t come through.')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /publish a story/i }));
+    fireEvent.change(screen.getByLabelText('Story title'), { target: { value: 'A thoughtful title that is at least twenty characters' } });
+    fireEvent.change(screen.getByLabelText('Topic'), { target: { value: 'Design and everyday life' } });
+    fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Mira Chen' } });
+    fireEvent.change(screen.getByLabelText('Your email'), { target: { value: 'mira@example.com' } });
+    fireEvent.change(screen.getByPlaceholderText('Write your story here…'), { target: { value: Array(100).fill('word').join(' ') } });
+    fireEvent.click(screen.getByRole('button', { name: /publish story/i }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Your story is published');
+    expect(screen.queryByText('That search didn’t come through.')).not.toBeInTheDocument();
+  });
 });
+

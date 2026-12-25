@@ -53,6 +53,7 @@ function App() {
       await publishBlog(newBlog, ownerEmail);
       const published: Blog = { ...newBlog, id: Date.now(), timestamp: new Date().toISOString() };
       setComposeOpen(false);
+      setError('');
       setPublishNotice('Your story is published and ready to read.');
       setCategory(newBlog.category);
       setFrom('');
@@ -231,3 +232,4 @@ function App() {
 }
 
 export default App;
+
