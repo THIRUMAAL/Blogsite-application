@@ -1,21 +1,21 @@
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\controller\WelcomeController.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\exception\ValidationException.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\repository\UserRepository.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\model\User.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\service\UserService.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\exception\ResourceAlreadyExistsException.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\dto\BlogResponseDTO.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\exception\GlobalExceptionHandler.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\repository\BlogRepository.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\config\OpenAPIConfig.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\model\Blog.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\repository\mongo\BlogMongoRepository.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\BlogSiteApplication.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\config\CorsConfig.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\controller\UserController.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\service\BlogService.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\dto\BlogRequestDTO.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\model\mongo\BlogDocument.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\controller\BlogController.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\dto\UserRegistrationDTO.java
-C:\Users\91975\Documents\Codex\2026-12-13\github-plugin-github-openai-curated-remote\work\Blogsite-application\blogsite-backend\src\main\java\com\blogsite\exception\ResourceNotFoundException.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/config/CorsConfig.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/model/User.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/exception/GlobalExceptionHandler.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/dto/BlogRequestDTO.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/controller/BlogController.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/repository/UserRepository.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/BlogSiteApplication.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/repository/mongo/BlogMongoRepository.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/controller/WelcomeController.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/model/Blog.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/exception/ResourceNotFoundException.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/config/OpenAPIConfig.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/controller/UserController.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/service/BlogService.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/service/UserService.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/exception/ValidationException.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/model/mongo/BlogDocument.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/dto/UserRegistrationDTO.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/exception/ResourceAlreadyExistsException.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/repository/BlogRepository.java
+/Users/traja/Desktop/Blog site application/blogsite-backend/src/main/java/com/blogsite/dto/BlogResponseDTO.java
